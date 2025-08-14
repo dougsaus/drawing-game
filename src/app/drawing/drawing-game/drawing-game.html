@@ -1,0 +1,67 @@
+<div class="wrap">
+  <div class="toolbar">
+    <button 
+      id="btnDraw" 
+      class="btn" 
+      [class.active]="(drawingService.drawingState$ | async)?.mode === 'draw'"
+      (click)="setDrawingMode('draw')">
+      Draw
+    </button>
+    <button 
+      id="btnErase" 
+      class="btn"
+      [class.active]="(drawingService.drawingState$ | async)?.mode === 'erase'"
+      (click)="setDrawingMode('erase')">
+      Erase
+    </button>
+    
+    <label>
+      Brush Size 
+      <input 
+        id="size" 
+        type="range" 
+        min="2" 
+        max="40" 
+        [value]="(drawingService.drawingState$ | async)?.brushSize || 8"
+        (input)="onBrushSizeChange($event)" />
+    </label>
+    
+    <label>
+      Color 
+      <input 
+        id="color" 
+        type="color" 
+        [value]="(drawingService.drawingState$ | async)?.color || '#22d3ee'"
+        (input)="onColorChange($event)" />
+    </label>
+    
+    <label>
+      Effects 
+      <input 
+        id="effectsToggle" 
+        type="checkbox" 
+        [checked]="(drawingService.drawingState$ | async)?.effectsEnabled || false"
+        (change)="onEffectsToggle($event)" />
+    </label>
+    
+    <button id="btnClear" class="btn" (click)="clearCanvas()">Clear</button>
+    <button id="btnSave" class="btn" (click)="saveCanvas()">Save PNG</button>
+  </div>
+
+  <div class="board" #board>
+    <video 
+      #video 
+      autoplay 
+      playsinline 
+      muted 
+      [style.transform]="'scaleX(-1)'">
+    </video>
+    <canvas 
+      #canvas 
+      (mousedown)="onMouseDown($event)"
+      (mousemove)="onMouseMove($event)"
+      (mouseup)="onMouseUp()"
+      (mouseleave)="onMouseUp()">
+    </canvas>
+  </div>
+</div>
